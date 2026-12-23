@@ -1,436 +1,541 @@
-<!DOCTYPE html>
-<html lang="vi" class="dark">
-
-<head>
+﻿<!DOCTYPE html><html lang="vi"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V-Quiz Pro | Hệ Thống Khảo Thí & Luyện Thi Thông Minh</title>
-    
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <title>V-Quiz Pro | Hệ Thống Luyện Thi &amp; Trắc Nghiệm Trực Tuyến</title>
+
+    <!-- Google Fonts: Mulish, Radio Canada Big & Source Code Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            300: '#a5b4fc',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                        }
-                    },
-                    animation: {
-                        'blob': 'blob 10s infinite',
-                        'spin-slow': 'spin 8s linear infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.94)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Design System Tokens -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config" data-stitch-original-src="2095e345a428372f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-on-surface': '#191B23',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#707282',
+        'light-outline-variant': '#C3C6D7',
+        'light-success': '#15803D',
+        'light-warning': '#B45309',
+        'light-danger': '#BA1A1A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-surface': '#11131B',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-success': '#2E8E52',
+        'dark-warning': '#BD6725',
+        'dark-danger': '#CD5858',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
+
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 min-h-screen relative overflow-x-hidden antialiased flex flex-col transition-colors duration-300">
-    
-    <!-- Ambient Radial Gradients & Dot Matrix -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-grid-pattern opacity-80 dark:opacity-40"></div>
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden transition-opacity duration-500 opacity-60 dark:opacity-25">
-        <div class="absolute -top-[10%] left-[10%] w-[32rem] h-[32rem] bg-indigo-500/20 dark:bg-indigo-600/20 rounded-full filter blur-[120px] animate-blob"></div>
-        <div class="absolute top-[30%] -right-[5%] w-[28rem] h-[28rem] bg-violet-500/20 dark:bg-purple-600/20 rounded-full filter blur-[120px] animate-blob" style="animation-delay: 3s;"></div>
-        <div class="absolute bottom-[-10%] left-[25%] w-[30rem] h-[30rem] bg-cyan-400/20 dark:bg-blue-600/20 rounded-full filter blur-[120px] animate-blob" style="animation-delay: 6s;"></div>
-    </div>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen flex flex-col overflow-x-hidden transition-colors duration-state-change">
 
-    <!-- Quick Floating Controls (Theme Toggle & Gemini AI) -->
-    <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
-        <button id="theme-toggle-btn" type="button" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"
-            class="w-9 h-9 rounded-xl flex items-center justify-center bg-white/80 hover:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 transition-all shadow-sm backdrop-blur-md">
-            <i class="ph ph-sun text-lg dark:hidden"></i>
-            <i class="ph ph-moon text-lg hidden dark:block text-amber-300"></i>
-        </button>
-        <a href="https://gemini.google.com/gem/1hxX-AAspjtZr3wYTJZLDL9wCZC-AtnWE?usp=sharing" target="_blank" rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 shadow-sm backdrop-blur-md transition-all">
-            <i class="ph-fill ph-sparkle text-brand-600 dark:text-brand-400 text-sm"></i>
-            <span>Gemini AI</span>
-        </a>
-    </div>
+    <!-- Sticky Hairline Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-graduation-cap text-xl" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-display font-extrabold text-title-md text-light-on-surface dark:text-dark-on-surface block truncate">V-Quiz Pro</span>
+                    <span class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hidden sm:block truncate">Luyện thi &amp; kiểm tra trắc nghiệm</span>
+                </div>
+            </div>
+
+            <!-- Accessible Utility Controls (Icons + Clear Labels) -->
+            <div class="flex items-center gap-gutter-sm shrink-0">
+                <button id="theme-toggle-btn" type="button" aria-label="Đổi giao diện Sáng hoặc Tối" title="Đổi giao diện Sáng / Tối" class="min-h-[44px] px-3 py-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-low inline-flex items-center gap-2 text-label-md transition-colors duration-state-change">
+                    <i class="ph-bold ph-sun text-lg dark:hidden" aria-hidden="true"></i>
+                    <i class="ph-bold ph-moon text-lg hidden dark:inline" aria-hidden="true"></i>
+                    <span class="dark:hidden">Giao diện tối</span>
+                    <span class="hidden dark:inline">Giao diện sáng</span>
+                </button>
+                <a href="https://gemini.google.com/gem/1hxX-AAspjtZr3wYTJZLDL9wCZC-AtnWE?usp=sharing" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex min-h-[44px] px-3.5 py-2 rounded-md bg-light-primary-container dark:bg-dark-surface-container text-light-on-primary-container dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:opacity-90 items-center gap-2 text-label-md transition-colors duration-state-change">
+                    <i class="ph-bold ph-sparkle text-lg" aria-hidden="true"></i>
+                    <span>Trợ lý Gemini AI</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
     <!-- Main Workspace Container -->
-    <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-10 flex-grow flex flex-col items-center">
+    <main class="w-full max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg md:py-gutter-xl flex-grow flex flex-col items-center">
 
         <!-- ===================================================================
              SCREEN 1: HOME DASHBOARD
              =================================================================== -->
-        <div id="home-screen" class="w-full flex flex-col items-center opacity-100 transition-all duration-300">
-            
-            <!-- Hero Banner & Welcome -->
-            <div class="w-full text-center max-w-2xl mx-auto mb-8">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60 text-xs font-semibold mb-3">
-                    <i class="ph-fill ph-lightning"></i> Trình tạo & luyện đề trắc nghiệm chuẩn hóa
-                </div>
-                <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
-                    Nền Tảng Thi Trắc Nghiệm <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-indigo-500 to-violet-500">Chuyên Nghiệp</span>
+        <div id="home-screen" class="w-full flex flex-col items-center opacity-100 transition-opacity duration-300">
+
+            <!-- Hero Header & Personal Best -->
+            <section class="w-full max-w-3xl text-center mb-gutter-lg">
+                <h1 class="font-display font-extrabold text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-sm">
+                    Làm Bài Thi Trắc Nghiệm Dễ Dàng
                 </h1>
-                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
-                    Nhập câu hỏi, tinh chỉnh số lượng & thời gian, rèn luyện với chế độ Học tập hoặc thi thử chuẩn quốc tế.
+                <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl mx-auto">
+                    Chọn đề từ thư viện hoặc dán câu hỏi của bạn, tùy chỉnh thời gian và bắt đầu luyện tập ngay.
                 </p>
 
                 <!-- Personal Best Display (Conditional) -->
-                <div id="pb-display"
-                    class="hidden mt-5 mx-auto max-w-md bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between shadow-sm transition-all text-left">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                            <i class="ph-fill ph-trophy text-xl"></i>
+                <div id="pb-display" class="hidden mt-gutter-md mx-auto max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-left shadow-smooth">
+                    <div class="flex items-center gap-gutter-md">
+                        <div class="w-11 h-11 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-trophy text-2xl" aria-hidden="true"></i>
                         </div>
                         <div>
-                            <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Kỷ Lục Cao Nhất (Personal Best)</div>
-                            <div class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base">
-                                <span id="pb-score-text" class="text-amber-600 dark:text-amber-400 font-mono font-extrabold">0.0/10</span> trong 
-                                <span id="pb-time-text" class="font-mono">00:00</span>
+                            <div class="text-label-md text-amber-800 dark:text-amber-300">Kỷ Lục Cao Nhất (Personal Best)</div>
+                            <div class="text-body-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
+                                Điểm: <span id="pb-score-text" class="font-mono font-bold text-light-primary dark:text-dark-primary">0.0/10</span>
+                                <span class="mx-1.5 text-light-outline dark:text-dark-outline">•</span>
+                                Thời gian: <span id="pb-time-text" class="font-mono font-bold">00:00</span>
                             </div>
                         </div>
                     </div>
-                    <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold border border-amber-300 dark:border-amber-800">Top 1</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-label-md">Thành tích tốt nhất</span>
                 </div>
-            </div>
+            </section>
 
-            <!-- Workspace Tabs Bar -->
-            <div class="w-full max-w-4xl mx-auto mb-6">
-                <div class="bg-slate-200/60 dark:bg-slate-800/60 p-1.5 rounded-2xl flex items-center gap-1.5 border border-slate-200 dark:border-slate-700/60 shadow-inner">
-                    <button id="tab-config-btn" type="button" class="nav-tab-btn active flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition-all">
-                        <i class="ph-bold ph-sliders-horizontal text-base"></i>
+            <!-- Workspace Navigation Tabs -->
+            <nav aria-label="Điều hướng chức năng chính" class="w-full max-w-4xl mb-gutter-md">
+                <div role="tablist" class="bg-light-surface-container dark:bg-dark-surface-container p-1.5 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                    <button id="tab-config-btn" type="button" role="tab" aria-controls="panel-config" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700">
+                        <i class="ph-bold ph-sliders-horizontal text-lg shrink-0" aria-hidden="true"></i>
                         <span>Cấu Hình Thi</span>
                     </button>
-                    <button id="tab-import-btn" type="button" class="nav-tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-2 transition-all">
-                        <i class="ph-bold ph-file-text text-base"></i>
-                        <span>Ngân Hàng Đề & Nhập Liệu</span>
+                    <button id="tab-import-btn" type="button" role="tab" aria-controls="panel-import" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">
+                        <i class="ph-bold ph-books text-lg shrink-0" aria-hidden="true"></i>
+                        <span>Ngân Hàng Đề &amp; Nhập Liệu</span>
                     </button>
-                    <button id="tab-history-btn" type="button" class="nav-tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-2 transition-all">
-                        <i class="ph-bold ph-chart-line-up text-base"></i>
-                        <span>Lịch Sử Thi Đấu</span>
+                    <button id="tab-history-btn" type="button" role="tab" aria-controls="panel-history" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">
+                        <i class="ph-bold ph-clock-counter-clockwise text-lg shrink-0" aria-hidden="true"></i>
+                        <span>Lịch Sử Làm Bài</span>
                     </button>
                 </div>
-            </div>
+            </nav>
 
-            <!-- Main Interactive Card Container -->
-            <div class="w-full max-w-4xl mx-auto saas-card rounded-3xl p-6 sm:p-8 md:p-10 shadow-smooth">
+            <!-- Main Interactive Workspace Card -->
+            <div class="w-full max-w-4xl saas-card rounded-xl p-gutter-md sm:p-gutter-lg md:p-gutter-xl">
 
-                <!-- -------------------------------------------------------------
+                <!-- ===========================================================
                      PANEL 1: CẤU HÌNH BÀI THI (CONFIG)
-                     ------------------------------------------------------------- -->
-                <div id="panel-config" class="space-y-6">
-                    
-                    <!-- Section Title -->
-                    <div class="border-b border-slate-200/80 dark:border-slate-800/80 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                     =========================================================== -->
+                <section id="panel-config" role="tabpanel" aria-labelledby="tab-config-btn" class="space-y-gutter-lg">
+
+                    <!-- Section Header & Ready Status -->
+                    <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
                         <div>
-                            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
-                                <i class="ph-duotone ph-gear-six text-brand-600 dark:text-brand-400 text-2xl"></i>
-                                Thiết Lập Phiên Thi
+                            <h2 class="font-headline font-bold text-headline-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                <i class="ph-bold ph-gear-six text-light-primary dark:text-dark-primary text-2xl" aria-hidden="true"></i>
+                                <span>Thiết Lập Phiên Thi</span>
                             </h2>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tùy biến thời gian, số lượng câu hỏi và quy chế thi</p>
+                            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                                Điều chỉnh thời gian, số câu hỏi và chế độ trước khi bắt đầu.
+                            </p>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs text-slate-500 dark:text-slate-400">Trạng thái:</span>
-                            <span id="exam-ready-badge" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Chưa có đề</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-medium">Trạng thái đề:</span>
+                            <span id="exam-ready-badge" class="px-3 py-1 text-label-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">Chưa có đề</span>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Left Sub-column: Timer & Range -->
-                        <div class="space-y-5">
+                    <!-- Primary Start CTA (Highlighted clearly for immediate access) -->
+                    <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+                        <div>
+                            <div class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface">Sẵn sàng làm bài?</div>
+                            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Nếu chưa có đề, hãy mở mục <strong>Ngân Hàng Đề &amp; Nhập Liệu</strong> để chọn đề mẫu.
+                            </p>
+                        </div>
+                        <button id="start-btn" type="button" class="min-h-[52px] sm:min-w-[240px] px-gutter-lg py-3 rounded-md bg-light-primary hover:bg-light-primary/95 dark:bg-dark-primary-container dark:hover:opacity-95 text-light-on-primary dark:text-dark-on-primary-container font-display font-bold text-label-lg transition-all flex items-center justify-center gap-2.5 shadow-sm shrink-0">
+                            <i class="ph-bold ph-play-circle text-xl" aria-hidden="true"></i>
+                            <span>Bắt Đầu Làm Bài</span>
+                            <i class="ph-bold ph-arrow-right text-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grouped Settings Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+                        <!-- Group A: Thời Gian & Số Câu -->
+                        <div class="space-y-gutter-md">
                             <!-- Duration Controller -->
-                            <div class="bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-                                <div class="flex items-center justify-between mb-3">
+                            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
+                                <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-md">
                                     <div>
-                                        <h3 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
-                                            <i class="ph-bold ph-timer text-brand-600 dark:text-brand-400"></i> Thời Gian Làm Bài
+                                        <h3 class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                            <i class="ph-bold ph-timer text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                            <span>Thời Gian Làm Bài</span>
                                         </h3>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">Đơn vị: phút (tự động nộp khi hết giờ)</p>
+                                        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tự động nộp bài khi hết giờ</p>
                                     </div>
-                                    <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                        <button id="timer-minus" type="button" aria-label="Giảm thời gian" class="stepper-btn text-slate-600 dark:text-slate-300 hover:text-brand-600">−</button>
-                                        <input type="number" id="timer-setting" class="w-12 text-center font-bold text-slate-900 dark:text-white font-mono bg-transparent border-none p-0 focus:ring-0 outline-none" value="60" min="1" max="999">
-                                        <button id="timer-plus" type="button" aria-label="Tăng thời gian" class="stepper-btn text-slate-600 dark:text-slate-300 hover:text-brand-600">+</button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button id="timer-minus" type="button" aria-label="Giảm 5 phút" title="Giảm 5 phút" class="stepper-btn">−</button>
+                                        <div class="flex items-center bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-2.5 h-11">
+                                            <input type="number" id="timer-setting" aria-label="Số phút làm bài" class="w-12 text-center font-mono font-bold text-body-lg text-light-on-surface dark:text-dark-on-surface bg-transparent border-none p-0 focus:ring-0 outline-none" value="60" min="1" max="999">
+                                            <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant ml-1">phút</span>
+                                        </div>
+                                        <button id="timer-plus" type="button" aria-label="Tăng 5 phút" title="Tăng 5 phút" class="stepper-btn">+</button>
                                     </div>
                                 </div>
+
                                 <!-- Quick Presets -->
-                                <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60">
-                                    <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Nhanh:</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="setTimerPreset(15)" class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800/80 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-950/40 dark:hover:text-brand-400 font-medium transition-colors">15p</button>
-                                        <button type="button" onclick="setTimerPreset(30)" class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800/80 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-950/40 dark:hover:text-brand-400 font-medium transition-colors">30p</button>
-                                        <button type="button" onclick="setTimerPreset(60)" class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800/80 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-950/40 dark:hover:text-brand-400 font-medium transition-colors">60p</button>
-                                        <button type="button" onclick="setTimerPreset(90)" class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800/80 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-950/40 dark:hover:text-brand-400 font-medium transition-colors">90p</button>
-                                    </div>
+                                <div class="pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-wrap items-center gap-2">
+                                    <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1">Chọn nhanh:</span>
+                                    <button type="button" data-mins="15" onclick="setTimerPreset(15)" class="timer-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-400 transition-all">15 phút</button>
+                                    <button type="button" data-mins="30" onclick="setTimerPreset(30)" class="timer-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-400 transition-all">30 phút</button>
+                                    <button type="button" data-mins="60" onclick="setTimerPreset(60)" class="timer-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm">60 phút</button>
+                                    <button type="button" data-mins="90" onclick="setTimerPreset(90)" class="timer-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-400 transition-all">90 phút</button>
                                 </div>
                             </div>
 
                             <!-- Question Range & Count Limit -->
-                            <div id="question-count-section" class="bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 transition-all hover:border-slate-300 dark:hover:border-slate-700 hidden">
-                                <div class="flex items-center justify-between mb-3">
+                            <div id="question-count-section" class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant hidden">
+                                <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
                                     <div>
-                                        <h3 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
-                                            <i class="ph-bold ph-list-numbers text-brand-600 dark:text-brand-400"></i> Phạm Vi Câu Hỏi
+                                        <h3 class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                            <i class="ph-bold ph-list-numbers text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                            <span>Số Lượng &amp; Phạm Vi Câu</span>
                                         </h3>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">Có sẵn: <span id="total-questions-label" class="font-bold text-brand-600 dark:text-brand-400">0</span> câu</p>
+                                        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                            Tổng số câu hiện có: <span id="total-questions-label" class="font-mono font-bold text-light-primary dark:text-dark-primary">0</span> câu
+                                        </p>
                                     </div>
-                                    <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                        <button id="qcount-minus" type="button" aria-label="Giảm số câu" class="stepper-btn text-slate-600 dark:text-slate-300 hover:text-brand-600">−</button>
-                                        <input type="text" id="qcount-setting" class="w-20 text-center font-bold text-slate-900 dark:text-white font-mono bg-transparent border-none p-0 focus:ring-0 outline-none text-sm" placeholder="vd: 11-20" value="All">
-                                        <button id="qcount-plus" type="button" aria-label="Tăng số câu" class="stepper-btn text-slate-600 dark:text-slate-300 hover:text-brand-600">+</button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button id="qcount-minus" type="button" aria-label="Giảm số câu hỏi" title="Giảm số câu" class="stepper-btn">−</button>
+                                        <input type="text" id="qcount-setting" aria-label="Phạm vi hoặc số câu hỏi" class="w-24 h-11 text-center font-mono font-bold text-body-lg text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-2 focus:ring-0 outline-none" placeholder="vd: 11-20" value="All">
+                                        <button id="qcount-plus" type="button" aria-label="Tăng số câu hỏi" title="Tăng số câu" class="stepper-btn">+</button>
                                     </div>
                                 </div>
 
-                                <!-- Helper instruction for question range / count -->
-                                <div class="flex items-start gap-2 text-xs text-brand-700 dark:text-brand-300 bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200/60 dark:border-brand-800/40 rounded-xl p-2.5">
-                                    <i class="ph-fill ph-info text-base shrink-0 mt-0.5 text-brand-600 dark:text-brand-400"></i>
-                                    <div class="leading-relaxed">
-                                        <span class="font-bold">Cách dùng:</span> Nhập số lượng <code class="font-mono bg-brand-100/70 dark:bg-brand-900/60 px-1 py-0.5 rounded font-bold">20</code> (làm câu 1–20) hoặc khoảng <code class="font-mono bg-brand-100/70 dark:bg-brand-900/60 px-1 py-0.5 rounded font-bold">11-20</code> (làm từ câu 11 đến 20). Nhập <code class="font-mono bg-brand-100/70 dark:bg-brand-900/60 px-1 py-0.5 rounded font-bold">All</code> để làm hết.
+                                <div class="flex items-start gap-2.5 text-body-md text-light-on-primary-container dark:text-dark-on-surface bg-light-primary-container/60 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-3">
+                                    <i class="ph-fill ph-info text-lg shrink-0 mt-0.5 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                    <div>
+                                        <strong>Hướng dẫn:</strong> Nhập <code class="font-mono font-bold px-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface">20</code> để làm 20 câu đầu, <code class="font-mono font-bold px-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface">11-20</code> để làm từ câu 11 đến 20, hoặc <code class="font-mono font-bold px-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface">All</code> để làm tất cả.
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right Sub-column: Toggles (Learning, Randomize) -->
-                        <div class="space-y-4">
-                            <!-- Learning Mode Card -->
-                            <div class="relative bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 transition-all hover:border-emerald-300 dark:hover:border-emerald-800/60 flex items-center justify-between">
-                                <div class="pr-4">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <h3 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-1.5">
-                                            <i class="ph-fill ph-graduation-cap text-emerald-500 text-lg"></i> Chế Độ Học Tập
-                                        </h3>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 uppercase">Feedback</span>
+                        <!-- Group B: Chế Độ Học & Xáo Trộn -->
+                        <div class="space-y-gutter-sm">
+                            <!-- Learning Mode -->
+                            <label for="learning-mode-toggle" class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-gutter-md cursor-pointer transition-colors">
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                            <i class="ph-bold ph-graduation-cap text-light-success dark:text-dark-success text-xl" aria-hidden="true"></i>
+                                            <span>Chế Độ Học Tập</span>
+                                        </span>
+                                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">Xem đáp án ngay</span>
                                     </div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                                        Biết ngay đáp án đúng/sai & lời giải sau mỗi câu. Không bắt buộc toàn màn hình.
+                                    <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        Hiển thị đúng/sai ngay sau khi chọn. Không bắt buộc toàn màn hình.
                                     </p>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <span class="relative inline-flex items-center shrink-0">
                                     <input type="checkbox" id="learning-mode-toggle" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 dark:after:border-slate-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500 shadow-sm"></div>
-                                </label>
-                            </div>
+                                    <span class="w-14 h-8 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-light-primary peer-checked:bg-light-success dark:peer-checked:bg-dark-success after:content-[&#39;&#39;] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-transform peer-checked:after:translate-x-6 shadow-sm"></span>
+                                </span>
+                            </label>
 
-                            <!-- Randomize Questions Card -->
-                            <div class="bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
-                                <div class="pr-4">
-                                    <h4 class="font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
-                                        <i class="ph-bold ph-shuffle text-indigo-500"></i> Đảo Thứ Tự Câu Hỏi
-                                    </h4>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Xáo trộn vị trí trong phạm vi câu hỏi đã chọn</p>
+                            <!-- Randomize Questions -->
+                            <label for="randomize-toggle" class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-gutter-md cursor-pointer transition-colors">
+                                <div class="space-y-1">
+                                    <span class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                        <i class="ph-bold ph-shuffle text-light-primary dark:text-dark-primary text-xl" aria-hidden="true"></i>
+                                        <span>Đảo Thứ Tự Câu Hỏi</span>
+                                    </span>
+                                    <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        Xáo trộn ngẫu nhiên vị trí các câu hỏi trong phạm vi đã chọn.
+                                    </p>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <span class="relative inline-flex items-center shrink-0">
                                     <input type="checkbox" id="randomize-toggle" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 dark:after:border-slate-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600 shadow-sm"></div>
-                                </label>
-                            </div>
+                                    <span class="w-14 h-8 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-light-primary peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary-container after:content-[&#39;&#39;] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-transform peer-checked:after:translate-x-6 shadow-sm"></span>
+                                </span>
+                            </label>
 
-                            <!-- Randomize Options Card -->
-                            <div class="bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
-                                <div class="pr-4">
-                                    <h4 class="font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
-                                        <i class="ph-bold ph-arrows-clockwise text-indigo-500"></i> Đảo Thứ Tự Đáp Án
-                                    </h4>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Xáo trộn vị trí các phương án A, B, C, D</p>
+                            <!-- Randomize Options -->
+                            <label for="randomize-options-toggle" class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-gutter-md cursor-pointer transition-colors">
+                                <div class="space-y-1">
+                                    <span class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                        <i class="ph-bold ph-arrows-clockwise text-light-primary dark:text-dark-primary text-xl" aria-hidden="true"></i>
+                                        <span>Đảo Thứ Tự Đáp Án</span>
+                                    </span>
+                                    <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        Xáo trộn vị trí các phương án A, B, C, D trong mỗi câu hỏi.
+                                    </p>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <span class="relative inline-flex items-center shrink-0">
                                     <input type="checkbox" id="randomize-options-toggle" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 dark:after:border-slate-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600 shadow-sm"></div>
-                                </label>
-                            </div>
+                                    <span class="w-14 h-8 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-light-primary peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary-container after:content-[&#39;&#39;] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-transform peer-checked:after:translate-x-6 shadow-sm"></span>
+                                </span>
+                            </label>
                         </div>
-                    </div>
 
-                    <!-- Primary Start Test CTA Action Button -->
-                    <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
-                        <button id="start-btn" type="button"
-                            class="btn-glow w-full bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white font-display font-bold text-base sm:text-lg py-4 px-6 rounded-2xl transition-all flex items-center justify-center gap-3 shadow-lg shadow-brand-500/25 group">
-                            <span>Vào Phòng Thi Ngay</span>
-                            <i class="ph-bold ph-arrow-right text-xl transition-transform group-hover:translate-x-1.5"></i>
-                        </button>
                     </div>
-                </div>
+                </section>
 
-                <!-- -------------------------------------------------------------
-                     PANEL 2: NGÂN HÀNG ĐỀ & NHẬP LIỆU (IMPORTER & STUDIO)
-                     ------------------------------------------------------------- -->
-                <div id="panel-import" class="space-y-6 hidden">
-                    
-                    <div class="border-b border-slate-200/80 dark:border-slate-800/80 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- ===========================================================
+                     PANEL 2: NGÂN HÀNG ĐỀ & NHẬP LIỆU (IMPORTER & LIBRARY)
+                     =========================================================== -->
+                <section id="panel-import" role="tabpanel" aria-labelledby="tab-import-btn" class="space-y-gutter-lg hidden">
+
+                    <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                         <div>
-                            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
-                                <i class="ph-duotone ph-file-arrow-up text-brand-600 dark:text-brand-400 text-2xl"></i>
-                                Trình Quản Lý & Nhập Đề Thi
+                            <h2 class="font-headline font-bold text-headline-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                <i class="ph-bold ph-file-arrow-up text-light-primary dark:text-dark-primary text-2xl" aria-hidden="true"></i>
+                                <span>Ngân Hàng Đề &amp; Nhập Câu Hỏi</span>
                             </h2>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Dán câu hỏi hoặc chọn từ thư viện đề đã lưu</p>
+                            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                                Chọn đề đã lưu bên dưới hoặc dán nội dung câu hỏi mới để tạo bài thi.
+                            </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button id="load-sample-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-1.5 shadow-sm">
-                                <i class="ph-bold ph-download-simple"></i> Dùng thử mẫu
+                            <button id="load-sample-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant text-label-md inline-flex items-center gap-2 transition-colors">
+                                <i class="ph-bold ph-download-simple text-lg" aria-hidden="true"></i>
+                                <span>Dùng Thử Đề Mẫu</span>
                             </button>
-                            <button id="preview-btn" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 transition-colors flex items-center gap-1.5 shadow-sm">
-                                <i class="ph-bold ph-pencil-simple"></i> Xem & Chỉnh sửa
+                            <button id="preview-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-md bg-light-primary-container dark:bg-dark-surface-container hover:opacity-90 text-light-on-primary-container dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant text-label-md inline-flex items-center gap-2 transition-colors">
+                                <i class="ph-bold ph-pencil-simple text-lg" aria-hidden="true"></i>
+                                <span>Xem &amp; Chỉnh Sửa Câu Hỏi</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Gemini AI Banner Box -->
-                    <div class="bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-purple-50/40 dark:from-blue-950/30 dark:via-indigo-950/20 dark:to-purple-950/20 border border-indigo-200/60 dark:border-indigo-800/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- Gemini AI Helper Card -->
+                    <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                                <i class="ph-fill ph-sparkle text-lg"></i>
+                            <div class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-sparkle text-xl" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-slate-900 dark:text-white text-sm">Chuẩn hóa câu hỏi tự động với Gemini AI</div>
-                                <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
-                                    Dán tài liệu thô hoặc PDF vào Gemini AI để nhận định dạng chuẩn <code class="font-mono bg-white/80 dark:bg-slate-800 px-1 py-0.5 rounded font-bold">/A.</code> (đáp án đúng) trong 3 giây.
-                                </div>
+                                <div class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface">Chuẩn hóa đề tự động bằng Gemini AI</div>
+                                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
+                                    Dán tài liệu thô vào Gemini AI để tự động thêm dấu <code class="font-mono font-bold px-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface">/A.</code> cho đáp án đúng.
+                                </p>
                             </div>
                         </div>
-                        <a href="https://gemini.google.com/gem/1hxX-AAspjtZr3wYTJZLDL9wCZC-AtnWE?usp=sharing" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/25 transition-all shrink-0">
+                        <a href="https://gemini.google.com/gem/1hxX-AAspjtZr3wYTJZLDL9wCZC-AtnWE?usp=sharing" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container hover:opacity-95 text-label-md inline-flex items-center justify-center gap-2 shrink-0 transition-opacity">
                             <span>Mở Gemini Formatter</span>
-                            <i class="ph-bold ph-arrow-square-out"></i>
+                            <i class="ph-bold ph-arrow-square-out text-base" aria-hidden="true"></i>
                         </a>
                     </div>
 
                     <!-- Question Textarea -->
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="import-text" class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                <i class="ph-bold ph-code"></i> Nội dung câu hỏi (Paste Text):
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <label for="import-text" class="text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                <i class="ph-bold ph-code text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                <span>Nội dung câu hỏi (Dán văn bản tại đây):</span>
                             </label>
-                            <span id="import-status" class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                                Định dạng: '/X.' cho câu đúng (nhiều '/X.' nếu chọn nhiều đáp án) hoặc 'A :: B' cho câu nối
+                            <span id="import-status" role="status" aria-live="polite" class="text-body-md font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Định dạng: &#39;/X.&#39; cho đáp án đúng, &#39;A :: B&#39; cho câu nối cặp
                             </span>
                         </div>
-                        <textarea id="import-text" rows="8"
-                            class="w-full rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-4 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 bg-white/80 dark:bg-slate-900/60 focus:outline-none focus:ring-2 focus:ring-brand-500/50 shadow-inner custom-scrollbar"
-                            placeholder="Câu 1: Thủ đô của Việt Nam là gì?&#10;/A. Hà Nội&#10;B. TP. Hồ Chí Minh&#10;C. Đà Nẵng&#10;D. Cần Thơ&#10;&#10;Câu 2: Những số nào sau đây là số nguyên tố?&#10;/A. 2&#10;/B. 3&#10;C. 4&#10;/D. 5&#10;&#10;Câu 3: Ghép cặp từ tiếng Anh tương ứng:&#10;Sun :: Mặt trời&#10;Moon :: Mặt trăng"></textarea>
+                        <textarea id="import-text" rows="8" class="w-full rounded-lg border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md text-body-md font-mono text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus:border-light-primary dark:focus:border-dark-primary custom-scrollbar" placeholder="Câu 1: Thủ đô của Việt Nam là gì?
+/A. Hà Nội
+B. TP. Hồ Chí Minh
+C. Đà Nẵng
+D. Cần Thơ
+
+Câu 2: Những số nào sau đây là số nguyên tố?
+/A. 2
+/B. 3
+C. 4
+/D. 5
+
+Câu 3: Ghép cặp từ tiếng Anh tương ứng:
+Sun :: Mặt trời
+Moon :: Mặt trăng"></textarea>
                     </div>
 
                     <!-- Save Quiz to Local Library -->
-                    <div class="bg-white/60 dark:bg-slate-800/40 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center gap-3">
-                        <div class="relative flex-grow w-full">
-                            <i class="ph ph-tag absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
-                            <input type="text" id="quiz-title-input" placeholder="Nhập tên đề để lưu vào máy (vd: Đề Ôn VSTEP Tháng 10)..."
-                                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 pl-10 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                        <div class="relative flex-grow">
+                            <label for="quiz-title-input" class="sr-only">Tên đề thi để lưu vào máy</label>
+                            <i class="ph-bold ph-tag absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant dark:text-dark-on-surface-variant text-lg" aria-hidden="true"></i>
+                            <input type="text" id="quiz-title-input" placeholder="Nhập tên đề để lưu vào máy (vd: Đề Ôn Tập Chương 1)..." class="w-full min-h-[44px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-3 py-2 text-body-md text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
                         </div>
-                        <button id="save-quiz-btn" type="button"
-                            class="w-full sm:w-auto px-5 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
-                            <i class="ph-bold ph-floppy-disk text-base"></i>
+                        <button id="save-quiz-btn" type="button" class="min-h-[44px] px-5 py-2 rounded-md text-label-lg bg-light-success dark:bg-dark-success text-white hover:opacity-95 transition-opacity flex items-center justify-center gap-2 shrink-0">
+                            <i class="ph-bold ph-floppy-disk text-lg" aria-hidden="true"></i>
                             <span>Lưu Đề Thi</span>
                         </button>
                     </div>
 
-                    <!-- Saved Quizzes Library Container -->
-                    <div class="pt-2">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-semibold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-2">
-                                <i class="ph-bold ph-books text-brand-600 dark:text-brand-400"></i> Thư Viện Đề Đã Lưu
+                    <!-- Saved Quizzes Library -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                <i class="ph-bold ph-books text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                <span>Thư Viện Đề Đã Lưu</span>
                             </h3>
-                            <span class="text-xs text-slate-400">Nhấp vào đề để tải</span>
+                            <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nhấn tên đề để tải, hoặc dùng nút Sửa / Xóa bên phải</span>
                         </div>
-                        <div id="saved-quizzes-container" class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1">
+                        <div id="saved-quizzes-container" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar pr-1">
                             <!-- Injected by script.js -->
                         </div>
                     </div>
 
-                    <!-- Inline Quiz Editor Drawer/Section (Hidden by default) -->
-                    <div id="quiz-editor-section" class="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 hidden">
-                        <div class="flex items-center justify-between mb-4">
+                    <!-- Inline Quiz Editor (Hidden by default) -->
+                    <div id="quiz-editor-section" class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant hidden">
+                        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
                             <div>
-                                <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <i class="ph-bold ph-pencil-line text-brand-600"></i> Trình Chỉnh Sửa Câu Hỏi Trực Quan
+                                <h3 class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                    <i class="ph-bold ph-pencil-line text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                                    <span>Chỉnh Sửa Từng Câu Hỏi</span>
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Thay đổi sẽ tự động đồng bộ lại vào khung văn bản phía trên</p>
+                                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mọi thay đổi được tự động cập nhật vào ô văn bản ở trên.</p>
                             </div>
-                            <button id="close-editor-btn" type="button" aria-label="Đóng editor" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                                <i class="ph-bold ph-x text-lg"></i>
+                            <button id="close-editor-btn" type="button" aria-label="Đóng trình chỉnh sửa câu hỏi" class="min-h-[44px] px-3 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container inline-flex items-center gap-1.5 text-label-md">
+                                <i class="ph-bold ph-x text-lg" aria-hidden="true"></i>
+                                <span>Đóng</span>
                             </button>
                         </div>
-                        <div id="quiz-editor-container" class="space-y-4 max-h-96 overflow-y-auto custom-scrollbar pr-2">
+                        <div id="quiz-editor-container" class="space-y-gutter-md max-h-96 overflow-y-auto custom-scrollbar pr-2">
                             <!-- Injected by script.js -->
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- -------------------------------------------------------------
-                     PANEL 3: LỊCH SỬ THI ĐẤU (SPEEDRUN & ANALYTICS)
-                     ------------------------------------------------------------- -->
-                <div id="panel-history" class="space-y-6 hidden">
-                    <div class="border-b border-slate-200/80 dark:border-slate-800/80 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- ===========================================================
+                     PANEL 3: LỊCH SỬ LÀM BÀI (HISTORY)
+                     =========================================================== -->
+                <section id="panel-history" role="tabpanel" aria-labelledby="tab-history-btn" class="space-y-gutter-lg hidden">
+                    <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                         <div>
-                            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
-                                <i class="ph-duotone ph-chart-line-up text-brand-600 dark:text-brand-400 text-2xl"></i>
-                                Lịch Sử & Phong Độ Thi Đấu
+                            <h2 class="font-headline font-bold text-headline-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                                <i class="ph-bold ph-clock-counter-clockwise text-light-primary dark:text-dark-primary text-2xl" aria-hidden="true"></i>
+                                <span>Lịch Sử &amp; Kết Quả Đã Làm</span>
                             </h2>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Theo dõi tiến độ, thời gian làm bài và điểm số qua từng lần thi</p>
+                            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                                Theo dõi điểm số và thời gian hoàn thành qua từng lần thi của đề hiện tại.
+                            </p>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <select id="history-sort-select" aria-label="Sắp xếp lịch sử thi"
-                                class="text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500/50 text-slate-700 dark:text-slate-200 cursor-pointer shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="history-sort-select" aria-label="Sắp xếp lịch sử làm bài" class="min-h-[44px] text-label-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-3 py-2 text-light-on-surface dark:text-dark-on-surface cursor-pointer">
                                 <option value="newest">Mới nhất trước</option>
                                 <option value="best">Điểm cao nhất</option>
                             </select>
-                            <button id="clear-history-btn" type="button"
-                                class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors border border-transparent hover:border-rose-200 dark:hover:border-rose-900"
-                                title="Xóa lịch sử của đề này">
-                                <i class="ph-bold ph-trash text-lg"></i>
+                            <button id="clear-history-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-md text-label-md text-light-danger dark:text-dark-danger bg-light-surface-container-lowest dark:bg-dark-surface-container hover:bg-red-50 dark:hover:bg-red-950/30 border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center gap-1.5 transition-colors" title="Xóa lịch sử của đề này">
+                                <i class="ph-bold ph-trash text-lg" aria-hidden="true"></i>
+                                <span>Xóa lịch sử</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- History Table Card -->
-                    <div class="bg-white/60 dark:bg-slate-900/40 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden shadow-sm">
-                        <div class="max-h-72 overflow-y-auto custom-scrollbar">
-                            <table class="w-full text-left border-collapse">
-                                <thead class="sticky top-0 bg-slate-100/90 dark:bg-slate-800/90 backdrop-blur-sm shadow-sm z-10 text-[11px] text-slate-500 dark:text-slate-400 uppercase font-mono tracking-wider">
+                    <!-- History Table -->
+                    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+                        <div class="max-h-80 overflow-x-auto overflow-y-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse min-w-[480px]">
+                                <thead class="sticky top-0 bg-light-surface-container dark:bg-dark-surface-container text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant border-b border-light-outline-variant dark:border-dark-outline-variant">
                                     <tr>
-                                        <th class="py-3 px-4 font-semibold">Thời Gian</th>
+                                        <th class="py-3 px-4 font-semibold">Ngày &amp; Giờ</th>
                                         <th class="py-3 px-4 font-semibold">Tên Bài Thi</th>
                                         <th class="py-3 px-4 font-semibold">Điểm Số</th>
-                                        <th class="py-3 px-4 font-semibold text-right">Hoàn Thành</th>
+                                        <th class="py-3 px-4 font-semibold text-right">Thời Gian</th>
                                     </tr>
                                 </thead>
-                                <tbody id="history-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
+                                <tbody id="history-table-body" class="divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60 text-body-md">
                                     <!-- Dynamic Rows Injected by script.js -->
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                </div>
+                </section>
 
             </div>
         </div>
@@ -439,212 +544,221 @@
              SCREEN 2: QUIZ TESTING INTERFACE
              =================================================================== -->
         <div id="quiz-screen" class="w-full hidden opacity-0 transition-opacity duration-300">
-            
-            <!-- Sticky Floating Quiz Header -->
-            <div class="sticky top-2 sm:top-4 z-40 saas-card rounded-2xl p-3 sm:p-4 mb-6 sm:mb-8 shadow-smooth border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-xl">
-                <div class="flex flex-wrap md:flex-nowrap justify-between items-center gap-3">
-                    
-                    <!-- Timer Capsule -->
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/60 text-brand-600 dark:text-brand-400 flex items-center justify-center relative shadow-sm">
-                            <svg class="w-full h-full absolute inset-0 text-brand-500/20" viewBox="0 0 36 36">
-                                <path stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2.5" />
+
+            <!-- Sticky Quiz Status & Navigation Header -->
+            <div class="sticky top-16 z-30 saas-card rounded-xl p-gutter-md mb-gutter-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+
+                    <!-- Timer & Quiz Title -->
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                        <div class="w-16 h-12 rounded-md bg-light-primary-container/60 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary flex items-center justify-center relative shrink-0 px-2">
+                            <svg class="w-full h-full absolute inset-0 opacity-20 pointer-events-none" viewBox="0 0 36 36" aria-hidden="true">
+                                <path stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2"></path>
                             </svg>
-                            <span id="timer-display" class="font-mono font-bold text-base sm:text-lg tracking-tight tabular-nums">60:00</span>
+                            <span id="timer-display" class="font-mono font-bold text-base sm:text-lg tracking-tight tabular-nums relative z-10">60:00</span>
                         </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">Thời Gian</span>
-                                <span class="text-slate-300 dark:text-slate-600">•</span>
-                                <span id="header-quiz-title" class="text-xs font-medium text-brand-600 dark:text-brand-400 truncate max-w-[180px]">Đề thi</span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-label-md text-light-on-surface dark:text-dark-on-surface">Thời gian còn lại</span>
+                                <span class="text-light-outline dark:text-dark-outline" aria-hidden="true">•</span>
+                                <span id="header-quiz-title" class="text-label-md text-light-primary dark:text-dark-primary truncate max-w-[200px] sm:max-w-xs">Đề thi</span>
                             </div>
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Tự động nộp khi đếm về 00:00</div>
+                            <div class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tự động nộp khi đồng hồ về 00:00</div>
                         </div>
                     </div>
 
-                    <!-- Progress & Controls -->
-                    <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
+                    <!-- Progress & Primary Controls -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 justify-between sm:justify-end">
                         <!-- Progress Pill -->
-                        <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-2">
-                            <span><span id="progress-text" class="font-mono font-bold text-brand-600 dark:text-brand-400">0/10</span> Đã Làm</span>
-                            <span id="progress-percentage" class="text-xs px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300 font-mono font-bold">0%</span>
+                        <div class="min-h-[44px] text-label-md text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center gap-2">
+                            <span>Đã làm: <span id="progress-text" class="font-mono font-bold text-light-primary dark:text-dark-primary">0/10</span></span>
+                            <span id="progress-percentage" class="text-xs px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono font-bold">0%</span>
                         </div>
 
-                        <!-- Review Button -->
-                        <button id="review-panel-btn" type="button"
-                            class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-300/60 dark:border-amber-800/60 transition-all flex items-center gap-1.5">
-                            <i class="ph-bold ph-squares-four text-base"></i>
-                            <span class="hidden sm:inline">Xem Bảng Câu</span>
+                        <!-- Question Navigation Panel Button (Always clearly labeled on mobile & desktop) -->
+                        <button id="review-panel-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-md font-semibold text-label-md bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 transition-colors inline-flex items-center gap-2">
+                            <i class="ph-bold ph-squares-four text-lg" aria-hidden="true"></i>
+                            <span>Bảng Câu Hỏi</span>
                         </button>
 
-                        <!-- Early Submit Button -->
-                        <button id="submit-early-btn" type="button"
-                            class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm shadow-rose-600/20 transition-all flex items-center gap-1.5">
-                            <i class="ph-bold ph-check-circle text-base"></i>
+                        <!-- Submit Button -->
+                        <button id="submit-early-btn" type="button" class="min-h-[44px] px-4 py-2 rounded-md font-bold text-label-md bg-light-danger hover:opacity-95 dark:bg-dark-danger text-white transition-opacity inline-flex items-center gap-2 shadow-sm">
+                            <i class="ph-bold ph-check-circle text-lg" aria-hidden="true"></i>
                             <span>Nộp Bài</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Progress Line Bar -->
-                <div class="w-full bg-slate-200/70 dark:bg-slate-800/70 rounded-full h-1.5 mt-3 overflow-hidden">
-                    <div id="progress-bar" class="bg-gradient-to-r from-brand-600 to-indigo-500 h-full rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                <div class="w-full bg-light-surface-container dark:bg-dark-surface-container rounded-full h-2 mt-3 overflow-hidden border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                    <div id="progress-bar" class="bg-light-primary dark:bg-dark-primary-container h-full rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
                 </div>
             </div>
 
             <!-- Questions Container (Injected by script.js) -->
-            <div id="questions-container" class="space-y-6 pb-28 w-full max-w-3xl mx-auto"></div>
+            <div id="questions-container" class="space-y-gutter-lg pb-24 w-full max-w-3xl mx-auto"></div>
 
             <!-- Review Panel Drawer Overlay & Sidebar -->
-            <div id="review-panel-overlay" class="fixed inset-0 z-[60] bg-slate-900/30 dark:bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
-            
-            <div id="review-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-slate-200 dark:border-slate-800">
-                <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/60">
+            <div id="review-panel-overlay" class="fixed inset-0 z-[60] bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300"></div>
+
+            <aside id="review-panel" aria-label="Bảng điều hướng câu hỏi" class="fixed top-0 right-0 h-full w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="p-gutter-md sm:p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex justify-between items-center bg-light-surface-container-low dark:bg-dark-surface-container-low">
                     <div>
-                        <h3 class="text-lg font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="ph-duotone ph-squares-four text-amber-500 text-xl"></i> Bảng Điều Hướng Câu Hỏi
+                        <h3 class="text-title-md font-bold font-display text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                            <i class="ph-bold ph-squares-four text-light-warning dark:text-dark-warning text-xl" aria-hidden="true"></i>
+                            <span>Bảng Điều Hướng Câu Hỏi</span>
                         </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nhấp vào ô số để chuyển nhanh tới câu hỏi</p>
+                        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Nhấn vào số câu để chuyển nhanh</p>
                     </div>
-                    <button id="close-review-btn" type="button" aria-label="Đóng bảng câu hỏi" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        <i class="ph-bold ph-x text-lg"></i>
+                    <button id="close-review-btn" type="button" aria-label="Đóng bảng câu hỏi" class="min-w-[44px] min-h-[44px] px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center gap-1.5 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+                        <i class="ph-bold ph-x text-lg" aria-hidden="true"></i>
+                        <span class="text-label-md">Đóng</span>
                     </button>
                 </div>
 
-                <div class="p-5 flex-grow overflow-y-auto custom-scrollbar">
-                    <!-- Legend Tags -->
-                    <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/60 mb-5">
-                        <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700"></div> Chưa làm</div>
-                        <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-full bg-brand-600"></div> Đã làm</div>
-                        <div class="flex items-center gap-1.5"><i class="ph-fill ph-flag text-amber-500 text-sm"></i> Đánh dấu</div>
+                <div class="p-gutter-md sm:p-gutter-lg flex-grow overflow-y-auto custom-scrollbar">
+                    <!-- Accessible Legend (Color + Icon/Border) -->
+                    <div class="grid grid-cols-3 gap-2 text-body-md text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container p-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant mb-gutter-md">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-sm border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface shrink-0"></span>
+                            <span>Chưa làm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-sm bg-blue-500 border border-blue-600 shrink-0"></span>
+                            <span>Đã làm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-flag text-amber-500 text-base shrink-0" aria-hidden="true"></i>
+                            <span>Đánh dấu</span>
+                        </div>
                     </div>
 
                     <!-- Number Grid -->
-                    <div id="review-grid" class="grid grid-cols-5 gap-2.5 sm:gap-3">
+                    <div id="review-grid" class="grid grid-cols-5 gap-2.5">
                         <!-- Injected by script.js -->
                     </div>
                 </div>
 
-                <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
-                    <button id="review-submit-btn" type="button"
-                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 rounded-xl shadow-md shadow-rose-600/20 transition-all flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-check-circle text-lg"></i>
+                <div class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                    <button id="review-submit-btn" type="button" class="w-full min-h-[48px] bg-light-danger hover:opacity-95 dark:bg-dark-danger text-white font-bold py-3 rounded-md shadow-sm transition-opacity flex items-center justify-center gap-2 text-label-lg">
+                        <i class="ph-bold ph-check-circle text-xl" aria-hidden="true"></i>
                         <span>Nộp Bài Thi Ngay</span>
                     </button>
                 </div>
-            </div>
+            </aside>
         </div>
 
         <!-- ===================================================================
              SCREEN 3: RESULT & ANALYTICS
              =================================================================== -->
-        <div id="result-screen" class="w-full max-w-3xl hidden opacity-0 transition-opacity duration-300 mt-2">
-            <div class="saas-card rounded-3xl p-6 sm:p-8 md:p-10 w-full text-center shadow-smooth">
-                
-                <!-- Trophy Icon Header -->
+        <div id="result-screen" class="w-full max-w-4xl hidden opacity-0 transition-opacity duration-300">
+            <div class="saas-card rounded-xl p-gutter-md sm:p-gutter-lg md:p-gutter-xl w-full text-center">
+
+                <!-- Result Header -->
                 <div class="flex justify-center mb-3">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                        <i class="ph-fill ph-medal text-3xl"></i>
+                    <div class="w-16 h-16 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-light-success dark:text-dark-success border border-emerald-300 dark:border-emerald-700 flex items-center justify-center">
+                        <i class="ph-fill ph-medal text-3xl" aria-hidden="true"></i>
                     </div>
                 </div>
-                
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-1">
-                    Hoàn Thành Bài Thi!
+
+                <h2 class="font-display font-extrabold text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface mb-1">
+                    Kết Quả Bài Thi
                 </h2>
-                <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm sm:text-base">
-                    Tổng kết kết quả thi và phân tích chi tiết từng câu hỏi.
+                <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-lg">
+                    Tổng hợp điểm số, thời gian làm bài và chi tiết từng câu hỏi.
                 </p>
 
                 <!-- New PB Celebratory Badge -->
-                <div id="new-pb-badge"
-                    class="hidden mb-6 mx-auto w-max items-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-white px-5 py-2.5 rounded-full shadow-lg shadow-amber-500/30 font-bold text-sm sm:text-base animate-bounce">
-                    <i class="ph-fill ph-confetti text-xl"></i>
+                <div id="new-pb-badge" class="hidden mb-gutter-lg mx-auto w-max items-center gap-2 bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 border border-amber-400 dark:border-amber-700 px-5 py-2.5 rounded-full font-bold text-label-lg">
+                    <i class="ph-fill ph-trophy text-xl" aria-hidden="true"></i>
                     <span>Kỷ Lục Mới! Personal Best!</span>
-                    <i class="ph-fill ph-confetti text-xl"></i>
                 </div>
 
                 <!-- Motivational Assessment Card -->
-                <div id="motivational-feedback" class="hidden text-left mb-8 p-4 sm:p-5 rounded-2xl border shadow-sm transition-all duration-300"></div>
+                <div id="motivational-feedback" class="hidden text-left mb-gutter-lg p-gutter-md rounded-lg border transition-all duration-300"></div>
 
                 <!-- Metrics Dashboard Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-8">
-                    <!-- Circular Score Card -->
-                    <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/60 flex flex-col items-center justify-center shadow-sm">
-                        <div class="w-32 h-32 relative mb-2">
-                            <svg class="w-full h-full transform -rotate-90 text-slate-100 dark:text-slate-700" viewBox="0 0 100 100">
-                                <circle cx="50" cy="50" r="46" fill="transparent" stroke="currentColor" stroke-width="8" />
-                                <circle id="score-circle" cx="50" cy="50" r="46" fill="transparent" stroke="#4f46e5"
-                                    stroke-width="8" stroke-dasharray="289" stroke-dashoffset="289"
-                                    stroke-linecap="round" />
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md mb-gutter-xl">
+                    <!-- Circular Accuracy Card -->
+                    <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center justify-center">
+                        <div class="w-36 h-36 relative mb-2">
+                            <svg class="w-full h-full transform -rotate-90 text-light-surface-container dark:text-dark-surface-container" viewBox="0 0 100 100" aria-hidden="true">
+                                <circle cx="50" cy="50" r="46" fill="transparent" stroke="currentColor" stroke-width="8"></circle>
+                                <circle id="score-circle" cx="50" cy="50" r="46" fill="transparent" stroke="#004AC6" stroke-width="8" stroke-dasharray="289" stroke-dashoffset="289" stroke-linecap="round"></circle>
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                <span id="score-text" class="text-3xl font-display font-black text-slate-900 dark:text-white tabular-nums">0%</span>
-                                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Độ chính xác</span>
+                                <span id="score-text" class="text-3xl font-display font-extrabold text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+                                <span class="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">Độ chính xác</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4-tile Metrics -->
-                    <div class="grid grid-cols-2 gap-3 md:col-span-2">
-                        <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-center text-left">
-                            <span class="text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 mb-1">
-                                <i class="ph-fill ph-check-circle text-base"></i> Số Câu Đúng
+                    <!-- 4-tile Metrics + Scaled Score -->
+                    <div class="grid grid-cols-2 gap-gutter-sm md:col-span-2">
+                        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center text-left">
+                            <span class="text-light-success dark:text-dark-success text-label-md flex items-center gap-1.5 mb-1">
+                                <i class="ph-fill ph-check-circle text-lg" aria-hidden="true"></i>
+                                <span>Số Câu Đúng</span>
                             </span>
-                            <span id="correct-count" class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white tabular-nums">0</span>
+                            <span id="correct-count" class="text-2xl sm:text-3xl font-extrabold font-display text-light-on-surface dark:text-dark-on-surface tabular-nums">0</span>
                         </div>
-                        <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-center text-left">
-                            <span class="text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 mb-1">
-                                <i class="ph-fill ph-x-circle text-base"></i> Số Câu Sai
+                        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center text-left">
+                            <span class="text-light-danger dark:text-dark-danger text-label-md flex items-center gap-1.5 mb-1">
+                                <i class="ph-fill ph-x-circle text-lg" aria-hidden="true"></i>
+                                <span>Số Câu Sai</span>
                             </span>
-                            <span id="incorrect-count" class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white tabular-nums">0</span>
+                            <span id="incorrect-count" class="text-2xl sm:text-3xl font-extrabold font-display text-light-on-surface dark:text-dark-on-surface tabular-nums">0</span>
                         </div>
-                        <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-center text-left">
-                            <span class="text-slate-500 dark:text-slate-400 text-xs font-semibold flex items-center gap-1 mb-1">
-                                <i class="ph-bold ph-clock"></i> Thời Gian
+                        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center text-left">
+                            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md flex items-center gap-1.5 mb-1">
+                                <i class="ph-bold ph-clock text-base" aria-hidden="true"></i>
+                                <span>Tổng Thời Gian</span>
                             </span>
-                            <span id="time-taken" class="text-lg sm:text-xl font-bold font-mono text-slate-800 dark:text-slate-100 tabular-nums">00:00</span>
+                            <span id="time-taken" class="text-xl font-bold font-mono text-light-on-surface dark:text-dark-on-surface tabular-nums">00:00</span>
                         </div>
-                        <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-center text-left">
-                            <span class="text-slate-500 dark:text-slate-400 text-xs font-semibold flex items-center gap-1 mb-1">
-                                <i class="ph-bold ph-hourglass-low"></i> Trung Bình
+                        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center text-left">
+                            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md flex items-center gap-1.5 mb-1">
+                                <i class="ph-bold ph-hourglass-low text-base" aria-hidden="true"></i>
+                                <span>Trung Bình / Câu</span>
                             </span>
-                            <span id="avg-time" class="text-lg sm:text-xl font-bold font-mono text-slate-800 dark:text-slate-100 tabular-nums">0s</span>
+                            <span id="avg-time" class="text-xl font-bold font-mono text-light-on-surface dark:text-dark-on-surface tabular-nums">0s</span>
                         </div>
                         <!-- Scaled Score Banner -->
-                        <div class="bg-gradient-to-r from-brand-50 to-indigo-50/50 dark:from-brand-950/40 dark:to-indigo-950/30 rounded-2xl p-4 border border-brand-200/70 dark:border-brand-800/50 col-span-2 flex items-center justify-between">
+                        <div class="bg-light-primary-container/60 dark:bg-dark-surface-container rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant col-span-2 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <i class="ph-fill ph-star text-brand-600 dark:text-brand-400 text-2xl"></i>
-                                <span class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base">Điểm Quy Đổi Hệ 10:</span>
+                                <i class="ph-fill ph-star text-light-primary dark:text-dark-primary text-2xl" aria-hidden="true"></i>
+                                <span class="font-title font-bold text-title-md text-light-on-surface dark:text-dark-on-surface">Điểm Quy Đổi Hệ 10:</span>
                             </div>
-                            <span id="scaled-score" class="text-2xl sm:text-3xl font-display font-black text-brand-600 dark:text-brand-400 tabular-nums">
-                                0.0<span class="text-sm font-normal text-slate-400">/10</span>
+                            <span id="scaled-score" class="text-2xl sm:text-3xl font-display font-extrabold text-light-primary dark:text-dark-primary tabular-nums">
+                                0.0<span class="text-base font-normal text-light-on-surface-variant dark:text-dark-on-surface-variant">/10</span>
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Review Answers Heading & Filter Tabs -->
-                <div class="text-left mb-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 mb-4">
-                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="ph-bold ph-list-magnifying-glass text-brand-600"></i> Xem Lại Đáp Án
+                <!-- Review Answers Heading & Clear Filter Buttons -->
+                <div class="text-left mb-gutter-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant mb-gutter-md">
+                        <h3 class="font-headline font-bold text-headline-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+                            <i class="ph-bold ph-list-magnifying-glass text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                            <span>Xem Lại Chi Tiết Câu Hỏi</span>
                         </h3>
-                        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-full text-xs">
-                            <button id="filter-all-btn" type="button" onclick="filterReview('all')" class="review-filter-btn active">Tất cả</button>
-                            <button id="filter-incorrect-btn" type="button" onclick="filterReview('incorrect')" class="review-filter-btn text-slate-600 dark:text-slate-300">Chỉ câu sai</button>
-                            <button id="filter-correct-btn" type="button" onclick="filterReview('correct')" class="review-filter-btn text-slate-600 dark:text-slate-300">Chỉ câu đúng</button>
+                        <div role="group" aria-label="Lọc câu hỏi đã làm" class="flex flex-wrap items-center gap-2">
+                            <button id="filter-all-btn" type="button" onclick="filterReview(&#39;all&#39;)" class="px-3.5 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition-all bg-blue-600 text-white shadow-sm">Tất cả câu</button>
+                            <button id="filter-incorrect-btn" type="button" onclick="filterReview(&#39;incorrect&#39;)" class="px-3.5 py-1.5 rounded-lg font-medium text-xs sm:text-sm transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Chỉ câu sai</button>
+                            <button id="filter-correct-btn" type="button" onclick="filterReview(&#39;correct&#39;)" class="px-3.5 py-1.5 rounded-lg font-medium text-xs sm:text-sm transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Chỉ câu đúng</button>
                         </div>
                     </div>
-                    
-                    <div id="review-container" class="space-y-4 max-h-[460px] overflow-y-auto pr-1.5 custom-scrollbar">
+
+                    <div id="review-container" class="space-y-gutter-md max-h-[520px] overflow-y-auto pr-1.5 custom-scrollbar">
                         <!-- Injected by script.js -->
                     </div>
                 </div>
 
-                <!-- Action Button -->
-                <button id="try-again-btn" type="button"
-                    class="btn-glow w-full sm:w-auto sm:px-12 bg-slate-900 hover:bg-black dark:bg-brand-600 dark:hover:bg-brand-700 text-white font-display font-bold py-4 rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5">
-                    Làm Bài Thi Mới
+                <!-- Primary Return / Retake Action -->
+                <button id="try-again-btn" type="button" class="min-h-[52px] w-full sm:w-auto sm:px-10 bg-light-primary hover:opacity-95 dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-display font-bold text-label-lg py-3.5 rounded-md shadow-sm transition-opacity inline-flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-arrow-counter-clockwise text-xl" aria-hidden="true"></i>
+                    <span>Làm Bài Thi Mới</span>
                 </button>
             </div>
         </div>
@@ -652,32 +766,32 @@
     </main>
 
     <!-- Confirmation Modal Dialog -->
-    <div id="confirm-modal" class="fixed inset-0 z-[100] bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
-        <div class="absolute inset-0 flex items-center justify-center p-4">
-            <div class="saas-card bg-white/95 dark:bg-slate-900/95 p-6 sm:p-8 rounded-3xl max-w-md w-full transform scale-95 transition-transform duration-300 shadow-2xl modal-content border border-slate-200 dark:border-slate-800 text-center">
-                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-3xl mx-auto mb-4">
-                    <i class="ph-bold ph-warning-circle"></i>
+    <div id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message" class="fixed inset-0 z-[100] bg-slate-900/50 dark:bg-black/75 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 flex items-center justify-center p-gutter-md">
+            <div class="saas-card bg-light-surface-container-lowest dark:bg-dark-surface p-gutter-lg sm:p-gutter-xl rounded-xl max-w-md w-full transform scale-95 transition-transform duration-300 shadow-2xl modal-content border border-light-outline-variant dark:border-dark-outline-variant text-center">
+                <div class="w-14 h-14 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center text-3xl mx-auto mb-gutter-md">
+                    <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
                 </div>
-                <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Nộp Bài Thi?</h3>
-                <p id="confirm-modal-message" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
-                    Bạn có chắc chắn muốn nộp bài sớm? Bạn còn 
-                    <span id="unanswered-count" class="font-bold text-slate-900 dark:text-white"></span> câu chưa làm<span id="flagged-count-container" class="hidden"> và <span id="flagged-count" class="font-bold text-amber-500"></span> câu được đánh dấu cờ</span>.
+                <h3 id="confirm-modal-title" class="font-display text-headline-md font-bold text-light-on-surface dark:text-dark-on-surface mb-2">
+                    Xác Nhận Nộp Bài Thi?
+                </h3>
+                <p id="confirm-modal-message" class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-lg">
+                    Bạn có chắc chắn muốn nộp bài sớm? Bạn còn
+                    <span id="unanswered-count" class="font-bold text-light-on-surface dark:text-dark-on-surface"></span> câu chưa làm<span id="flagged-count-container" class="hidden"> và <span id="flagged-count" class="font-bold text-amber-700 dark:text-amber-300"></span> câu được đánh dấu</span>.
                 </p>
-                <div class="flex gap-3">
-                    <button id="cancel-submit-btn" type="button"
-                        class="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        Làm Tiếp
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                    <button id="cancel-submit-btn" type="button" class="min-h-[48px] flex-1 py-3 px-4 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-semibold text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">
+                        Quay Lại Làm Tiếp
                     </button>
-                    <button id="confirm-submit-btn" type="button"
-                        class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md shadow-brand-500/25 transition-all">
-                        Đồng Ý Nộp
+                    <button id="confirm-submit-btn" type="button" class="min-h-[48px] flex-1 py-3 px-4 rounded-md bg-light-primary hover:opacity-95 dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-semibold text-label-lg shadow-sm transition-opacity">
+                        Đồng Ý Nộp Bài
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Main Logic Script -->
+    <!-- Main Logic Script (100% Original, Unmodified) -->
     <script src="script.js"></script>
 </body>
 
