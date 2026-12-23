@@ -1,66 +1,69 @@
-/* ==========================================================================
-   V-QUIZ PRO DESIGN SYSTEM & SAAS STYLESHEET
+﻿/* ==========================================================================
+   V-QUIZ PRO — UNIVERSAL & INCLUSIVE DESIGN STYLESHEET
+   Clean, Friendly, Accessible, Modern EdTech (Light & Dark Mode)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 :root {
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Radio Canada Big', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
 
-  /* Color Palette - Light Mode */
-  --bg-primary: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
-  
-  --border-subtle: rgba(226, 232, 240, 0.8);
-  --border-strong: #cbd5e1;
-  --border-glow: rgba(99, 102, 241, 0.25);
+  /* Light Mode Tokens */
+  --bg-primary: #FAF8FF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-subtle: #F3F3FE;
+  --bg-muted: #EDEDF9;
 
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-dim: #94a3b8;
+  --border-subtle: #C3C6D7;
+  --border-strong: #707282;
 
-  --accent-primary: #4f46e5;
-  --accent-primary-hover: #4338ca;
-  --accent-glow: rgba(79, 70, 229, 0.2);
+  --text-main: #191B23;
+  --text-muted: #434655;
+  --text-dim: #5A5E6D;
 
-  --glass-bg: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.8);
-  --glass-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  --accent-primary: #004AC6;
+  --accent-primary-hover: #003EA8;
+  --accent-soft: #DBE1FF;
+  --accent-on-soft: #00174B;
+  --focus-ring: #004AC6;
 
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f59e0b;
+  --success: #15803D;
+  --danger: #BA1A1A;
+  --warning: #B45309;
+
+  --card-shadow: 0 2px 10px -2px rgba(25, 27, 35, 0.06), 0 1px 3px 0 rgba(25, 27, 35, 0.04);
 }
 
 html.dark {
-  /* Color Palette - Dark Mode */
-  --bg-primary: #090d16;
-  --bg-surface: #0f172a;
-  --bg-surface-elevated: #1e293b;
-  --bg-subtle: #131b2e;
-  
-  --border-subtle: rgba(51, 65, 85, 0.6);
-  --border-strong: #334155;
-  --border-glow: rgba(129, 140, 248, 0.2);
+  /* Dark Mode Tokens */
+  --bg-primary: #11131B;
+  --bg-surface: #191B23;
+  --bg-surface-elevated: #1D1F27;
+  --bg-subtle: #1D1F27;
+  --bg-muted: #282A32;
 
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --border-subtle: #434655;
+  --border-strong: #8D90A0;
 
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #4f46e5;
-  --accent-glow: rgba(99, 102, 241, 0.25);
+  --text-main: #E1E2ED;
+  --text-muted: #C3C6D7;
+  --text-dim: #8D90A0;
 
-  --glass-bg: rgba(15, 23, 42, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+  --accent-primary: #B4C5FF;
+  --accent-primary-hover: #DBE1FF;
+  --accent-soft: #2563EB;
+  --accent-on-soft: #EEEFFF;
+  --focus-ring: #B4C5FF;
+
+  --success: #2E8E52;
+  --danger: #CD5858;
+  --warning: #BD6725;
+
+  --card-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
 }
 
-/* Base Body Styles */
+/* Base Typography & Body */
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
@@ -68,9 +71,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  line-height: 1.5;
 }
 
-h1, h2, h3, h4, h5, .font-display {
+h1, h2, h3, h4, h5, .font-display, .font-headline, .font-title {
   font-family: var(--font-display);
 }
 
@@ -78,182 +82,193 @@ code, pre, .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Ambient Background Grid & Radial Glow */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+/* Accessible Global Keyboard Focus Indicator */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-html.dark .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* Glassmorphism & SaaS Card Utilities */
-.saas-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--glass-shadow);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.saas-card-solid {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-}
-
-html.dark .saas-card-solid {
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-}
-
+/* Surface Cards (Clean, Elevated, High-Contrast Borders) */
+.saas-card,
+.saas-card-solid,
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
 .shadow-smooth {
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.02);
+  box-shadow: var(--card-shadow);
 }
 
-html.dark .shadow-smooth {
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.4);
+/* Workspace Navigation Tabs (Preserves accessible sizing even when script.js updates className) */
+#tab-config-btn,
+#tab-import-btn,
+#tab-history-btn {
+  min-height: 44px;
+  flex: 1 1 0%;
+  justify-content: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: 0.625rem 0.875rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
-/* Custom Scrollbar */
-.custom-scrollbar::-webkit-scrollbar,
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+#tab-config-btn.text-slate-500,
+#tab-import-btn.text-slate-500,
+#tab-history-btn.text-slate-500 {
+  color: var(--text-muted);
 }
 
-.custom-scrollbar::-webkit-scrollbar-track,
-::-webkit-scrollbar-track {
-  background: transparent;
+html.dark #tab-config-btn.text-slate-500,
+html.dark #tab-import-btn.text-slate-500,
+html.dark #tab-history-btn.text-slate-500 {
+  color: var(--text-muted);
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb,
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 9999px;
+#tab-config-btn:focus-visible,
+#tab-import-btn:focus-visible,
+#tab-history-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover,
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+/* Timer Preset Buttons */
+.timer-preset-btn {
+  min-height: 38px;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
-/* Modern Pill Tabs */
-.nav-tab-btn {
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.nav-tab-btn.active {
-  color: var(--accent-primary);
+/* Stepper Buttons (44x44px touch target) */
+.stepper-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
   background-color: var(--bg-surface);
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
 }
 
-html.dark .nav-tab-btn.active {
-  background-color: var(--bg-surface-elevated);
-  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+.stepper-btn:hover {
+  background-color: var(--bg-muted);
+  border-color: var(--accent-primary);
 }
 
-/* Interactive Option Labels (Exam Question Choices) */
+.stepper-btn:active {
+  transform: scale(0.96);
+}
+
+/* Saved Quiz Library: Always keep Edit & Delete visible for touch & universal usability */
+#saved-quizzes-container .group > div:last-child {
+  opacity: 1 !important;
+}
+
+#saved-quizzes-container .load-quiz-btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+#saved-quizzes-container .edit-quiz-btn,
+#saved-quizzes-container .delete-quiz-btn {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* Quiz Question Cards & Options */
+.question-card {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--card-shadow);
+  animation: slideUpFade 0.22s cubic-bezier(0.2, 0, 0, 1) forwards;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes slideUpFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .option-label {
   cursor: pointer;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  min-height: 52px;
   background-color: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
 }
 
 .option-label:hover {
   border-color: var(--accent-primary);
-  background-color: rgba(99, 102, 241, 0.04);
-  transform: translateY(-1px);
+  background-color: var(--bg-subtle);
 }
 
-html.dark .option-label {
-  background-color: rgba(30, 41, 59, 0.5);
-}
-
-html.dark .option-label:hover {
-  background-color: rgba(99, 102, 241, 0.1);
-  border-color: #818cf8;
+.option-label:focus-within {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .option-selected {
-  background-color: rgba(99, 102, 241, 0.08) !important;
+  background-color: rgba(0, 74, 198, 0.08) !important;
   border-color: var(--accent-primary) !important;
-  box-shadow: 0 0 0 1px var(--accent-primary), 0 4px 12px -2px var(--accent-glow) !important;
+  box-shadow: 0 0 0 1px var(--accent-primary) !important;
+}
+
+html.dark .option-selected {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+  border-color: #B4C5FF !important;
+  box-shadow: 0 0 0 1px #B4C5FF !important;
 }
 
 .option-selected .option-keycap {
   background-color: var(--accent-primary) !important;
   border-color: var(--accent-primary) !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+  color: #FFFFFF !important;
 }
 
-html.dark .option-selected {
-  background-color: rgba(99, 102, 241, 0.18) !important;
-  border-color: #818cf8 !important;
-  box-shadow: 0 0 0 1px #818cf8, 0 4px 16px -2px rgba(99, 102, 241, 0.3) !important;
+html.dark .option-selected .option-keycap {
+  background-color: #B4C5FF !important;
+  border-color: #B4C5FF !important;
+  color: #002A78 !important;
 }
 
 /* Multi-select Option Styles */
 .option-label-multi.option-selected-multi {
-  background-color: rgba(147, 51, 234, 0.08) !important;
-  border-color: #9333ea !important;
-  box-shadow: 0 0 0 1px #9333ea, 0 4px 12px -2px rgba(147, 51, 234, 0.25) !important;
-}
-
-.option-selected-multi .option-keycap {
-  background-color: #9333ea !important;
-  border-color: #9333ea !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 6px rgba(147, 51, 234, 0.35);
+  background-color: rgba(126, 34, 206, 0.08) !important;
+  border-color: #7E22CE !important;
+  box-shadow: 0 0 0 1px #7E22CE !important;
 }
 
 html.dark .option-label-multi.option-selected-multi {
-  background-color: rgba(147, 51, 234, 0.18) !important;
-  border-color: #c084fc !important;
-  box-shadow: 0 0 0 1px #c084fc, 0 4px 16px -2px rgba(168, 85, 247, 0.3) !important;
+  background-color: rgba(168, 85, 247, 0.2) !important;
+  border-color: #D8B4FE !important;
+  box-shadow: 0 0 0 1px #D8B4FE !important;
 }
 
-/* Keycap Badge for Options */
-.keycap-badge {
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  width: 2rem;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
-
-.option-selected .keycap-badge {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
-  box-shadow: 0 2px 6px var(--accent-glow);
+.option-selected-multi .option-keycap {
+  background-color: #7E22CE !important;
+  border-color: #7E22CE !important;
+  color: #FFFFFF !important;
 }
 
 /* Custom Radio Circle */
@@ -264,70 +279,64 @@ html.dark .option-label-multi.option-selected-multi {
   border: 2px solid var(--border-strong);
   border-radius: 50%;
   outline: none;
-  transition: all 0.2s ease;
-  position: relative;
+  transition: border-color 0.15s ease-out, border-width 0.15s ease-out;
   cursor: pointer;
   flex-shrink: 0;
-  background-color: transparent;
+  background-color: var(--bg-surface);
 }
 
 .custom-radio:checked {
   border-color: var(--accent-primary);
-  border-width: 5px;
+  border-width: 6px;
 }
 
-.custom-radio:focus-visible {
-  box-shadow: 0 0 0 3px var(--accent-glow);
+/* Matching Buttons */
+.matching-left-btn,
+.matching-right-btn {
+  min-height: 48px;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
 }
 
-/* Question Card Animation */
-.question-card {
-  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-  transform: translateY(12px);
+/* Flag Button inside Question Card */
+[id^="flag-btn-"] {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-subtle);
 }
 
-@keyframes slideUpFade {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Review Filter Buttons (Preserves accessible touch size when filterReview() updates className) */
+#filter-all-btn,
+#filter-incorrect-btn,
+#filter-correct-btn {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
-/* Primary Button Glow & Ripple Effect */
-.btn-glow {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+/* Review Grid Buttons */
+#review-grid button {
+  min-height: 44px;
 }
 
-.btn-glow::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+/* Question Images */
+.question-img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
 }
 
-.btn-glow:hover::after {
-  opacity: 1;
+/* Circular Score SVG */
+#score-circle {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
-.btn-glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -6px var(--accent-glow);
-}
-
-.btn-glow:active {
-  transform: translateY(0);
-}
-
-/* Number input spinners reset */
+/* Number Input Spinners Reset */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -340,69 +349,35 @@ input[type="number"] {
   appearance: textfield;
 }
 
-/* Image Rendering inside Quiz */
-.question-img {
-  max-width: 100%;
-  max-height: 380px;
-  object-fit: contain;
-  border-radius: 0.75rem;
-  margin-top: 0.75rem;
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-/* Matching question connector styling */
-.matching-left-btn,
-.matching-right-btn {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.custom-scrollbar::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.matching-left-btn:hover,
-.matching-right-btn:hover {
-  transform: translateY(-1px);
-}
-
-/* Stepper button styling */
-.stepper-btn {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1.125rem;
-  transition: all 0.15s ease;
-}
-
-.stepper-btn:hover {
-  background-color: var(--bg-subtle);
-  transform: scale(1.05);
-}
-
-.stepper-btn:active {
-  transform: scale(0.95);
-}
-
-/* Result Circular Score Animation */
-#score-circle {
-  transition: stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Review Answer Filter Tabs */
-.review-filter-btn {
-  padding: 0.375rem 0.875rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
+.custom-scrollbar::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 114, 130, 0.35);
   border-radius: 9999px;
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
 }
 
-.review-filter-btn.active {
-  background-color: var(--accent-primary);
-  color: #ffffff;
-  box-shadow: 0 2px 8px var(--accent-glow);
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 114, 130, 0.6);
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
